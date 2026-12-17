@@ -6,7 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Project layout conventions
 
-Most pages follow the standard ~1200px centered content width defined in `DESIGN.md` (Grid & Container). One page is a deliberate exception: `/total-assets/[category]` (served at `/total-assets/fii` and `/total-assets/acao`) — it uses 100% viewport width with the browser's native horizontal scrollbar so the 18-column totals table can stay legible. See `DESIGN.md` → "Width Exception — `/total-assets/[category]`" for the full rule set (no `max-w-*` on the wrapper, no `<Card>` / no `overflow-x-auto` around the `<table>`, the table carries the cream-card visual directly). Do not "fix" this page back to the standard container width.
+Most pages follow the standard ~1200px centered content width defined in `DESIGN.md` (Grid & Container). Two pages are a deliberate exception: `/total-assets/[category]` (served at `/total-assets/fii` and `/total-assets/acao`) and `/total-assets-us/[category]` (served at `/total-assets-us/stock` and `/total-assets-us/reit`). Both use 100% viewport width with the browser's native horizontal scrollbar so the 18-column totals table can stay legible. See `DESIGN.md` → "Width Exception — `/total-assets/[category]` and `/total-assets-us/[category]`" for the full rule set (no `max-w-*` on the wrapper, no `<Card>` / no `overflow-x-auto` around the `<table>`, the table carries the cream-card visual directly). Do not "fix" these pages back to the standard container width.
 
 # Mem0 (persistent memory)
 

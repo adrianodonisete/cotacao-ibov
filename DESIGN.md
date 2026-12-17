@@ -409,11 +409,14 @@ If Copernicus / Tiempos Headline is unavailable, **Cormorant Garamond** at weigh
 - **Connector tile grids:** 4-up or 6-up at desktop, 2-up at tablet, 1-up at mobile.
 - **Pricing grid:** 3-up at desktop (Free / Pro / Team / Enterprise often), 1-up at mobile.
 
-### Width Exception — `/total-assets/[category]`
+### Width Exception — `/total-assets/[category]` and `/total-assets-us/[category]`
 
-The totals-by-category page (`src/app/total-assets/[category]/page.tsx`, served at `/total-assets/fii` and `/total-assets/acao`) intentionally breaks the ~1200px rule.
+The totals-by-category pages intentionally break the ~1200px rule:
 
-**Reason:** the table renders 18 columns wide (código, categoria, info, peso, %, R$, etc.). At ~1200px the columns either compress to illegible widths or trigger an internal scrollbar on the wrapper.
+- `src/app/total-assets/[category]/page.tsx`, served at `/total-assets/fii` and `/total-assets/acao`
+- `src/app/total-assets-us/[category]/page.tsx`, served at `/total-assets-us/stock` and `/total-assets-us/reit`
+
+**Reason:** each table renders 18 columns wide (código, categoria, info, peso, %, R$ or US$, etc.). At ~1200px the columns either compress to illegible widths or trigger an internal scrollbar on the wrapper.
 
 **Convention:**
 - The outer `<div>` must use `w-full` only — no `max-w-*` class.

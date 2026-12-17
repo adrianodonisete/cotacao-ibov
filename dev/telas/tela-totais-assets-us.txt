@@ -1,0 +1,58 @@
+atue como um dev nextjs senior.
+
+preciso criar duas novas telas para exibir os totais por asset (ativos Stocks e REITs) "ativos inner join aportes" e "ativos inner join cotacoes".
+
+Já existem as telas "Totais por Ações" (/total-assets/acao) e "Totais por FIIs" (/total-assets/fii).
+O script das telas existentes fica em src/app/total-assets-us/[category]/page.tsx.
+Usar essas telas como base para criar as novas telas.
+O script das novas telas ficará em src/app/total-assets-us/[category]/page.tsx.
+
+
+Adicionar no menu um novo NavBar "Totais por Categorias" com "children" para cada categoria.
+
+No topo da tela, onde tem o título da tela e a linha com os totais agrupados, exibir os totais em US$:
+Total Aportado: US$ x,xx, Total Atual: US$ x,xx, Lucro: US$ x,xx, % Lucro: x,xx%, Total Peso: x,xx%.
+(manter as cores do texto Lucro e % Lucro, positivo em verde e negativo em vermelho)
+
+Adicionar uma linha abaixo com os totais em BRL (usar a cotação do dólar que está na tabela cotacoes "where code='USD_BRL'").
+Exibir: Total Aportado: R$ x,xx, Total Atual: R$ x,xx, Dólar: R$ x,xx
+
+
+URLs das duas novas telas:
+    - /total-assets-us/stock (Label: Totais por Stocks US)
+    - /total-assets-us/reit (Label: Totais por REITs US)
+
+Verificar a categoria na URL, e mostrar os totais dos assets da categoria definida na URL (nesse caso, "stock" ou "reit").
+Essa tela será utilizada somente nas categorias "stock" e "reit".
+
+colunas na tela "Totais por Stocks US e Totais por REITs US", filtrar os ativos da categoria "stock" ou "reit":
+    - Código (tabela total_assets_cache->code)
+    - Categoria (tabela total_assets_cache->category_name)
+    - Informações (tabela ativos->descricao)
+    - Peso (tabela ativos->weight)
+    - % Objetivo (tabela total_assets_cache->percentual_objetivo)
+    - US$ Objetivo (tabela total_assets_cache->montante_objetivo)
+    - Quantidade (tabela total_assets_cache->total_qtd)
+    - Cotação (tabela total_assets_cache->cotacao)
+    - US$ Aportado (tabela total_assets_cache->total_aportado)
+    - % Aportado (tabela total_assets_cache->percentual_aportado)
+    - US$ Montante Atual (tabela total_assets_cache->montante_atual)
+    - % Montante Atual (tabela total_assets_cache->percentual_montante_atual)
+    - US$ Lucro (tabela total_assets_cache->lucro)
+    - % Lucro (tabela total_assets_cache->percentual_lucro)
+    - US$ Montante Falta (tabela total_assets_cache->montante_falta)
+    - % Montante Falta (tabela total_assets_cache->percentual_falta)
+    - Primeiro Aporte (tabela total_assets_cache->primeiro_aporte)
+    - Último Aporte (tabela total_assets_cache->ultimo_aporte)
+    
+
+
+Passo a passo:
+  1. Criar as telas "Totais por Stocks US" e "Totais por REITs US"
+    1.1. Verificar a categoria na URL, e mostrar os totais dos assets dessa categoria
+    1.2. Essa tela é somente pras categorias "stock" e "reit".
+  2. Salvar a plan em dev/plans/tela-totais-assets/create-tela-totais-assets-us.md
+
+
+Não alterar os scripts das telas existentes, não fazer testes e não fazer commits.
+

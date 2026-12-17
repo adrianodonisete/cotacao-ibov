@@ -31,10 +31,12 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    label: 'Totais por Categoria',
+    label: 'Totais por Categorias',
     children: [
       { href: '/total-assets/acao', label: 'Totais por Ações' },
       { href: '/total-assets/fii', label: 'Totais por FIIs' },
+      { href: '/total-assets-us/stock', label: 'Totais por Stocks US' },
+      { href: '/total-assets-us/reit', label: 'Totais por REITs US' },
     ],
   },
   { label: 'Cache Conteúdo', href: '/cache' },

@@ -36,3 +36,11 @@ export interface TotalAssetsApiResponse {
   categoryTotals?: TotalCategoryTotals;
   error?: string;
 }
+
+export interface TotalAssetsUsApiResponse {
+  totals?: TotalAssetWithInfo[];
+  category?: string;
+  categoryTotals?: TotalCategoryTotals;
+  usdBrl?: number | null;
+  error?: string;
+}
